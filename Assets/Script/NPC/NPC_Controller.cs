@@ -6,6 +6,7 @@ public class NPC_Controller : MonoBehaviour
     [Header("Player Attributes")]
     [SerializeField] private float speed = 5f;
     [SerializeField] private float jumpForce = 5f;
+    [SerializeField] private float doubleJumpForce = 5f;
     private float xPosLastFrame;
     private float xPosLastFrame1;
 

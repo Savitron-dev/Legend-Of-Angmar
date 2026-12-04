@@ -4,31 +4,154 @@ using UnityEngine.InputSystem;
 public class Player_Controller : MonoBehaviour
 {
     [Header("Player Attributes")]
-    [SerializeField] private Rigidbody2D rb;
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float jumpForce = 12f;
+    [SerializeField] private float doubleJumpForce = 12f;
+    [SerializeField] private float groundCheckRadius = 0.5f;
+    [SerializeField] private Transform groundCheck;
+
+    [Header("Player Action")]
+    [SerializeField] private InputActionReference moveAction;
+    [SerializeField] private InputActionReference jumpAction;
 
     [Header("Player Components")]
-    [SerializeField] private InputActionReference moveAction;
+    [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private Player_MoveState playerMoveState;
+
     private float moveInput;
+    private int maxJump = 2;
+    private bool jumpQueued;
+    private int jumpRemaining;
+    private bool isGrounded;
+    private bool wasGrounded;
+
 
     private void Update()
     {
+        // Takes Movement Input
         moveInput = moveAction.action.ReadValue<float>();
+
+        // Take Jump Input
+        if (jumpAction.action.WasPressedThisFrame())
+        {
+            jumpQueued = true;
+        }
+
+
+        if (rb.linearVelocity.x == 0 && rb.linearVelocity.y == 0)
+        {
+            playerMoveState.SetMoveState(Player_MoveState.MoveState.Idle);
+        }
+        else if (rb.linearVelocity.x != 0 && rb.linearVelocity.y > -0.1f && rb.linearVelocity.y < 0.1f)
+        {
+            playerMoveState.SetMoveState(Player_MoveState.MoveState.Run);
+        }
+        else if (rb.linearVelocity.y < -0.1f)
+        {
+            playerMoveState.SetMoveState(Player_MoveState.MoveState.Fall);
+        }
+
+        // Flip the Direction of the Player
+        FlipDirectionX();
+
     }
 
     private void FixedUpdate()
+    {
+        // For Player Movement
+        PlayerMovement();
+
+        // For Player Jump
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, LayerMask.GetMask("Ground")) != null;
+
+        if (isGrounded && !wasGrounded)
+        {
+            jumpRemaining = maxJump;
+        }
+
+        wasGrounded = isGrounded;
+
+        if (jumpQueued)
+        {
+            HandleJump();
+            jumpQueued = false;
+        }        
+    }
+
+    private void PlayerMovement()
     {
         Vector2 velocity = rb.linearVelocity;
         velocity.x = moveInput * moveSpeed;
         rb.linearVelocity = velocity;
     }
 
+    private void FlipDirectionX()
+    {
+        if (moveInput > 0) 
+        {
+            transform.localScale = new Vector3(1f, 1f, 1f);
+        }
+        else if (moveInput < 0)
+        {
+            transform.localScale = new Vector3(-1f, 1f, 1f);            
+        }
+    }
+
+    public void GetIsGrounded() 
+    {
+        
+    }
+
+    private void HandleJump()
+    {
+        if (jumpRemaining <= 0) return;
+
+        if (jumpRemaining == 2)
+        {
+            PlayerJump();
+        }
+        else if (jumpRemaining == 1)
+        {
+            PlayerDoubleJump();
+        }
+    }
+
+    private void PlayerJump() 
+    {
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+
+        rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+
+        jumpRemaining--;
+
+        playerMoveState.SetMoveState(Player_MoveState.MoveState.Jump);
+    }
+
+    private void PlayerDoubleJump() 
+    {
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+
+        rb.AddForce(Vector2.up * doubleJumpForce, ForceMode2D.Impulse);
+
+        jumpRemaining--;
+
+        playerMoveState.SetMoveState(Player_MoveState.MoveState.Double_Jump);
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
+    }
+
     private void OnEnable()
     {
         moveAction.action.Enable();
+        jumpAction.action.Enable();
     }
     private void OnDisable()
     {
         moveAction.action.Disable();
+        jumpAction.action.Disable();
     }
 }

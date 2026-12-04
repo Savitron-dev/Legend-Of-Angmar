@@ -22,17 +22,17 @@ public class NPC_Controller : MonoBehaviour
     {
         if (transform.position.x == xPosLastFrame1 && rigidbody2D.linearVelocity.y == 0)
         {
-            playerMoveState.SetMoveState(NPC_MoveState.MoveState.Idle);
+            npcMoveState.SetMoveState(NPC_MoveState.MoveState.Idle);
             //PlayerLookUp();
             //PlayerLookDown();
         }
         else if (transform.position.x != xPosLastFrame1 && rigidbody2D.linearVelocity.y == 0) 
         {
-            playerMoveState.SetMoveState(NPC_MoveState.MoveState.Run);
+            npcMoveState.SetMoveState(NPC_MoveState.MoveState.Run);
         }
         else if (rigidbody2D.linearVelocity.y < 0)
         {
-            playerMoveState.SetMoveState(NPC_MoveState.MoveState.Fall);
+            npcMoveState.SetMoveState(NPC_MoveState.MoveState.Fall);
         }
 
         xPosLastFrame1 = transform.position.x;
@@ -72,7 +72,7 @@ public class NPC_Controller : MonoBehaviour
         if (Input.GetButtonDown("Jump") && GetIsGrounded()) 
         {
             rigidbody2D.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-            playerMoveState.SetMoveState(NPC_MoveState.MoveState.Jump);
+            npcMoveState.SetMoveState(NPC_MoveState.MoveState.Jump);
         }
     }
 
@@ -85,7 +85,7 @@ public class NPC_Controller : MonoBehaviour
     {
         if (Gamepad.current.dpad.up.isPressed || Input.GetKey(KeyCode.W))
         {
-            playerMoveState.SetMoveState(NPC_MoveState.MoveState.Look_Up);            
+            npcMoveState.SetMoveState(NPC_MoveState.MoveState.Look_Up);            
         }
     }
 
@@ -93,7 +93,7 @@ public class NPC_Controller : MonoBehaviour
     {
         if (Gamepad.current.dpad.down.isPressed || Input.GetKey(KeyCode.S))
         {
-            playerMoveState.SetMoveState(NPC_MoveState.MoveState.Look_Down);            
+            npcMoveState.SetMoveState(NPC_MoveState.MoveState.Look_Down);            
         }
     }
 }

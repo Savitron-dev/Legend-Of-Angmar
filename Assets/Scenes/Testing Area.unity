@@ -262,7 +262,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &180158726
 Transform:
   m_ObjectHideFlags: 0
@@ -2017,7 +2017,7 @@ Transform:
   m_GameObject: {fileID: 1526729509}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.49703, y: -1.94149, z: 0}
+  m_LocalPosition: {x: -9.4, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8726,6 +8726,7 @@ GameObject:
   - component: {fileID: 1639309592}
   - component: {fileID: 1639309591}
   - component: {fileID: 1639309590}
+  - component: {fileID: 1639309593}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -8894,6 +8895,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1639309593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1639309587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2603517427ad42c4eb6d129a2fdb12e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player_Controller
+  rb: {fileID: 1639309591}
+  moveSpeed: 5
+  moveAction: {fileID: 3302799775707270982, guid: a43e010b356bbf145b688465a45e85c1, type: 3}
 --- !u!1 &1651118851
 GameObject:
   m_ObjectHideFlags: 0
@@ -9674,7 +9690,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 1915302315}
   animator: {fileID: 1915302321}
   rigidbody2D: {fileID: 1915302319}
-  playerMoveState: {fileID: 1915302322}
+  npcMoveState: {fileID: 0}
 --- !u!95 &1915302321
 Animator:
   serializedVersion: 7

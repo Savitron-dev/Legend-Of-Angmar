@@ -12,12 +12,22 @@ public class Player_MoveState : MonoBehaviour
         Fall,
         Look_Up,
         Look_Down,
+        Death,
+        Damage,
     }
 
     public MoveState CurrentMoveState { get; private set; }
 
     [Header("Player Attributes")]
     [SerializeField] private Animator animator;
+    [SerializeField] private Health health;           // drag the player's Health here
+    [SerializeField] private float damageLockTime = 0.4f; // set to your Damage clip's length
+
+    public static Action<MoveState> OnPlayerActionMoveStateChange;
+
+    private float damageLockUntil;
+
+
     private const string idleAnim = "Idle";
     private const string runAnim = "Run";
     private const string jumpAnim = "Jump";
@@ -25,11 +35,28 @@ public class Player_MoveState : MonoBehaviour
     private const string fallAnim = "Fall";
     private const string lookUpAnim = "Look_Up";
     private const string lookDownAnim = "Look_Down";
+    private const string DeathAnim = "Death";
+    private const string DamageAnim = "Damage";
 
-    public static Action<MoveState> OnPlayerActionMoveStateChange;
     public void SetMoveState(MoveState moveState)
     {
-        if (moveState == CurrentMoveState) return;
+
+        if (CurrentMoveState == MoveState.Death)
+        {
+            return;   // death is final
+        }
+
+        bool damageLocked = CurrentMoveState == MoveState.Damage && Time.time < damageLockUntil;
+
+        if (damageLocked && moveState != MoveState.Death)
+        {
+            return;
+        }
+
+        if (moveState == CurrentMoveState)
+        {
+            return;
+        }
 
         switch (moveState)
         {
@@ -60,6 +87,13 @@ public class Player_MoveState : MonoBehaviour
             case MoveState.Look_Up:
                 animator.Play(lookUpAnim);
                 break;
+            case MoveState.Death:
+                animator.Play(DeathAnim);
+                break;
+            case MoveState.Damage:
+                damageLockUntil = Time.time + damageLockTime;
+                animator.Play(DamageAnim);
+                break;
 
             default:
                 Debug.LogError("Incorrect Movement State: {moveState} ");
@@ -70,4 +104,21 @@ public class Player_MoveState : MonoBehaviour
         OnPlayerActionMoveStateChange?.Invoke(moveState);
         CurrentMoveState = moveState;
     }
+
+    private void OnEnable()
+    {
+        health.OnDamaged += HandleDamaged;
+        health.OnDied += HandleDied;
+    }
+
+    private void OnDisable()
+    {
+        health.OnDamaged -= HandleDamaged;
+        health.OnDied -= HandleDied;
+    }
+
+    private void HandleDamaged() { SetMoveState(MoveState.Damage); }
+    private void HandleDied() { SetMoveState(MoveState.Death); }
+
+
 }

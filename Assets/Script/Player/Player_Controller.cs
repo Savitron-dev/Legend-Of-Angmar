@@ -62,6 +62,9 @@ public class Player_Controller : MonoBehaviour
         // Flip the Direction of the Player
         FlipDirectionX();
 
+        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
+            GetComponent<Health>().TakeDamage(10);
+
     }
 
     private void FixedUpdate()

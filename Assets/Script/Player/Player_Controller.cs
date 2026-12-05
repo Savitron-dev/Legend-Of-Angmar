@@ -18,6 +18,9 @@ public class Player_Controller : MonoBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Player_MoveState playerMoveState;
 
+    [Header("Debug Log")]
+    [SerializeField] private bool debugLog = true;
+
     private float moveInput;
     private int maxJump = 2;
     private bool jumpQueued;
@@ -26,13 +29,18 @@ public class Player_Controller : MonoBehaviour
     private bool wasGrounded;
 
 
+    // Player_Respawn Attributes;
+    public bool IsGrounded => isGrounded;
+    public bool ControlLocked { get; set; } // It is a switch that tells player controller to ignore the player's input for a short time.
+
+
     private void Update()
     {
         // Takes Movement Input
-        moveInput = moveAction.action.ReadValue<float>();
+        moveInput = ControlLocked ? 0f : moveAction.action.ReadValue<float>();
 
         // Take Jump Input
-        if (jumpAction.action.WasPressedThisFrame())
+        if (!ControlLocked && jumpAction.action.WasPressedThisFrame())
         {
             jumpQueued = true;
         }
@@ -97,11 +105,6 @@ public class Player_Controller : MonoBehaviour
         }
     }
 
-    public void GetIsGrounded() 
-    {
-        
-    }
-
     private void HandleJump()
     {
         if (jumpRemaining <= 0) return;
@@ -140,8 +143,11 @@ public class Player_Controller : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
+        if (debugLog)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
+        }
     }
 
     private void OnEnable()

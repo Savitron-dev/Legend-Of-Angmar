@@ -8,7 +8,6 @@ public class Player_Controller : MonoBehaviour
     [SerializeField] private float jumpForce = 12f;
     [SerializeField] private float doubleJumpForce = 12f;
     [SerializeField] private float groundCheckRadius = 0.5f;
-    [SerializeField] private Transform groundCheck;
 
     [Header("Player Action")]
     [SerializeField] private InputActionReference moveAction;
@@ -16,10 +15,14 @@ public class Player_Controller : MonoBehaviour
 
     [Header("Player Components")]
     [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private Transform groundCheck;
     [SerializeField] private Player_MoveState playerMoveState;
+    [SerializeField] private Knockback knockback;
+
 
     [Header("Debug Log")]
     [SerializeField] private bool debugLog = true;
+
 
     private float moveInput;
     private int maxJump = 2;
@@ -37,11 +40,12 @@ public class Player_Controller : MonoBehaviour
     private void Update()
     {
         // Takes Movement Input
-        moveInput = ControlLocked ? 0f : moveAction.action.ReadValue<float>();
-
+        bool blocked = ControlLocked || knockback.IsKnockedBack;
+        moveInput = blocked ? 0f : moveAction.action.ReadValue<float>();
+        
         // Take Jump Input
-        if (!ControlLocked && jumpAction.action.WasPressedThisFrame())
-        {
+        if (!blocked && !ControlLocked && jumpAction.action.WasPressedThisFrame())
+        {            
             jumpQueued = true;
         }
 
@@ -62,13 +66,15 @@ public class Player_Controller : MonoBehaviour
         // Flip the Direction of the Player
         FlipDirectionX();
 
-        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
-            GetComponent<Health>().TakeDamage(10);
 
     }
 
     private void FixedUpdate()
     {
+        if (knockback.IsKnockedBack)
+        {
+            return;
+        }
         // For Player Movement
         PlayerMovement();
 

@@ -14,6 +14,9 @@ TextureImporter:
   - first:
       213: 954218691443318849
     second: Goblin_Attack_3
+  - first:
+      213: 1980235104090888583
+    second: Goblin_Attack_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -237,6 +240,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Goblin_Attack_4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 1
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789981fd5553b7b10800000000000000
+      internalID: 1980235104090888583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -255,6 +280,7 @@ TextureImporter:
       Goblin_Attack_1: 5857318123520218530
       Goblin_Attack_2: 3032415730255922661
       Goblin_Attack_3: 954218691443318849
+      Goblin_Attack_4: 1980235104090888583
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

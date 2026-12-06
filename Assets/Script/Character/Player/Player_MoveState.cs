@@ -10,6 +10,7 @@ public class Player_MoveState : MonoBehaviour
         Jump,
         Double_Jump,
         Fall,
+        Attack,
         Look_Up,
         Look_Down,
         Death,
@@ -22,6 +23,8 @@ public class Player_MoveState : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private Health health;           // drag the player's Health here
     [SerializeField] private float damageLockTime = 0.4f; // set to your Damage clip's length
+    [SerializeField] private float attackLockTime = 0.3f;   // set to windup + recovery
+    private float attackLockUntil;
 
     public static Action<MoveState> OnPlayerActionMoveStateChange;
 
@@ -33,6 +36,7 @@ public class Player_MoveState : MonoBehaviour
     private const string jumpAnim = "Jump";
     private const string doubleJumpAnim = "Double_Jump";
     private const string fallAnim = "Fall";
+    private const string attackAnim = "Attack";
     private const string lookUpAnim = "Look_Up";
     private const string lookDownAnim = "Look_Down";
     private const string DeathAnim = "Death";
@@ -46,6 +50,8 @@ public class Player_MoveState : MonoBehaviour
             return;   // death is final
         }
 
+        bool attackLocked = CurrentMoveState == MoveState.Attack && Time.time < attackLockUntil;
+
         bool damageLocked = CurrentMoveState == MoveState.Damage && Time.time < damageLockUntil;
 
         if (damageLocked && moveState != MoveState.Death)
@@ -53,10 +59,15 @@ public class Player_MoveState : MonoBehaviour
             return;
         }
 
-        if (moveState == CurrentMoveState)
+        if (attackLocked && moveState != MoveState.Damage && moveState != MoveState.Death) 
         {
             return;
         }
+
+        if (moveState == CurrentMoveState && moveState != MoveState.Attack) 
+        {
+            return;
+        }        
 
         switch (moveState)
         {
@@ -80,6 +91,11 @@ public class Player_MoveState : MonoBehaviour
                 animator.Play(fallAnim);
                 break;
 
+            case MoveState.Attack:
+                attackLockUntil = Time.time + attackLockTime;
+                animator.Play(attackAnim);
+                break;
+
             case MoveState.Look_Down:
                 animator.Play(lookDownAnim);
                 break;
@@ -87,9 +103,11 @@ public class Player_MoveState : MonoBehaviour
             case MoveState.Look_Up:
                 animator.Play(lookUpAnim);
                 break;
+
             case MoveState.Death:
                 animator.Play(DeathAnim);
                 break;
+
             case MoveState.Damage:
                 damageLockUntil = Time.time + damageLockTime;
                 animator.Play(DamageAnim);

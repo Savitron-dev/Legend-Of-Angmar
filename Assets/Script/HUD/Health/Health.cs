@@ -31,11 +31,11 @@ public class Health : MonoBehaviour
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
-    public void TakeDamage(int amount) 
+    public bool TakeDamage(int amount) 
     {
         if (isDead || IsInvincible || amount <= 0)
         {
-            return;
+            return false;
         }
         else
         {
@@ -53,6 +53,8 @@ public class Health : MonoBehaviour
         {
             OnDamaged?.Invoke();
         }
+
+        return true;
     }
 
     public void Heal(int amount)

@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 15126354}
   - component: {fileID: 15126356}
   - component: {fileID: 15126355}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Attack_Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -159,7 +159,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 15126353}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1462,7 +1462,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 982598886}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Ground_Check
   m_TagString: Untagged
   m_Icon: {fileID: 0}

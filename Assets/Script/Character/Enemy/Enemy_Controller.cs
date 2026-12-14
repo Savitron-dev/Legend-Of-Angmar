@@ -8,6 +8,8 @@ public class Enemy_Controller : MonoBehaviour
     [Header("Enemy Components")]
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Enemy_MoveState enemyMoveState;
+    [SerializeField] private Enemy_Drop enemyDrop;
+    [SerializeField] private Enemy_Attack enemyAttack;
     [SerializeField] private EnemyState enemyState = EnemyState.Patrol;
     [SerializeField] private Transform wallCheck;
     [SerializeField] private Transform edgeCheck;
@@ -243,8 +245,8 @@ public class Enemy_Controller : MonoBehaviour
 
     private void HandleDied()
     {
-        SetState(EnemyState.Death);   
-                                      
+        SetState(EnemyState.Death);
+        enemyDrop.Drop();
         Destroy(gameObject, destroyDelay);
     }
 

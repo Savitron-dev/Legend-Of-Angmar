@@ -22,6 +22,7 @@ public class Health : MonoBehaviour
 
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
+    public bool isFull => currentHealth >= maxHealth;
 
 
 

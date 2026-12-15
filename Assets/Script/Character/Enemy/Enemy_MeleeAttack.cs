@@ -1,32 +1,33 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
-public class Enemy_MeleeAttack : MonoBehaviour
+public class Enemy_MeleeAttack : Enemy_Attack
 {
 
-    [SerializeField] private float attackRange = 1.2f;
+    [Header("Enemy Attributes")]
     [SerializeField] private float attackRadius = 0.25f;
     [SerializeField] private int attackDamage = 10;
     [SerializeField] private float attackWindUp = 0.35f;
     [SerializeField] private float attackRecovery = 0.25f;
-    [SerializeField] private float attackCooldown = 1f;
     [SerializeField] private float knockbackForce = 6f;
     [SerializeField] private float knockbackUpForce = 4f;
     [SerializeField] private float knockbackDuration = 0.25f;
 
 
-    private float attackReadyAt;
+    [Header("Enemy Components")]
+    [SerializeField] private Transform attackPoint;
 
 
     private IEnumerator AttackRoutine()
     {
-        yield return new WaitForSeconds(attackWindUp);
-        if (enemyState == EnemyState.Death) yield break;
+        IsAttacking = true;
 
+        yield return new WaitForSeconds(attackWindUp);
         DealDamage();
 
         yield return new WaitForSeconds(attackRecovery);
-        attackReadyAt = Time.time + attackCooldown;
-        SetState(EnemyState.Chase);
+        IsAttacking = false;
     }
     private void DealDamage()
     {
@@ -48,5 +49,16 @@ public class Enemy_MeleeAttack : MonoBehaviour
                 knockback.Apply(transform.position, knockbackForce, knockbackUpForce, knockbackDuration);
             }
         }
+    }
+
+    protected override void PerformAttack(Transform target)
+    {
+        StartCoroutine(AttackRoutine());
+    }
+
+    private void OnDrawGizmosSelected() 
+    {
+        Gizmos.color = Color.magenta;
+        Gizmos.DrawWireSphere(attackPoint.position, attackRadius);
     }
 }

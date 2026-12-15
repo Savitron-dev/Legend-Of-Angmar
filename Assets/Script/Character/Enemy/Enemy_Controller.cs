@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Enemy_Controller : MonoBehaviour
@@ -13,7 +14,6 @@ public class Enemy_Controller : MonoBehaviour
     [SerializeField] private EnemyState enemyState = EnemyState.Patrol;
     [SerializeField] private Transform wallCheck;
     [SerializeField] private Transform edgeCheck;
-    [SerializeField] private Transform attackPoint;
     [SerializeField] private Knockback knockback;
     [SerializeField] private Health health;          
     private Transform player;
@@ -25,19 +25,9 @@ public class Enemy_Controller : MonoBehaviour
     [SerializeField] private float detectionRange = 6f;
     [SerializeField] private float loseSightRange = 9f;
     [SerializeField] private float detectionHeight = 2f;
-    [SerializeField] private float chaseSpeed = 3f;
-    [SerializeField] private float attackRange = 1.2f;
-    [SerializeField] private float attackRadius = 0.25f;
-    [SerializeField] private int attackDamage = 10;
-    [SerializeField] private float attackWindUp = 0.35f;
-    [SerializeField] private float attackRecovery = 0.25f;
-    [SerializeField] private float attackCooldown = 1f;
-    [SerializeField] private float knockbackForce = 6f;
-    [SerializeField] private float knockbackUpForce = 4f;
-    [SerializeField] private float knockbackDuration = 0.25f;
+    [SerializeField] private float chaseSpeed = 3f;    
     [SerializeField] private float destroyDelay = 1.5f; 
 
-    private float attackReadyAt;
 
     [Header("Debug Log")]
     [SerializeField] private bool debugLog = true;
@@ -94,11 +84,13 @@ public class Enemy_Controller : MonoBehaviour
                 break;
             case EnemyState.Attack:
                 enemyMoveState.SetMoveState(Enemy_MoveState.MoveState.Attack);
-                StartCoroutine(AttackRoutine());
+                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+                enemyAttack.StartAttack(player);
                 break;
            
             case EnemyState.Death:
                 enemyMoveState.SetMoveState(Enemy_MoveState.MoveState.Death);
+                enemyAttack.CancelAttack();
                 break;
 
 
@@ -148,14 +140,9 @@ public class Enemy_Controller : MonoBehaviour
         }
 
         bool sameHeight = Mathf.Abs(player.position.y - transform.position.y) < 1f;
-        if (Mathf.Abs(dx) <= attackRange && sameHeight)
+        if (enemyAttack.CanAttack(player)) 
         {
-            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-            if (Time.time >= attackReadyAt)
-            {
-                SetState(EnemyState.Attack);
-            }
-            return;
+            SetState(EnemyState.Attack);
         }
 
         bool groundAhead = Physics2D.OverlapCircle(edgeCheck.position, checkRadius, LayerMask.GetMask("Ground")) != null;
@@ -169,7 +156,10 @@ public class Enemy_Controller : MonoBehaviour
     // Attack
     private void Attack()
     {
-        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        if (!enemyAttack.IsAttacking) 
+        {
+            SetState(EnemyState.Chase);
+        } 
     }
 
     private void Death()
@@ -204,39 +194,7 @@ public class Enemy_Controller : MonoBehaviour
 
     // ------------------------- ATTACK SEQUENCE ----------------------------------
 
-    private IEnumerator AttackRoutine()     
-    {
-        yield return new WaitForSeconds(attackWindUp);
-        if (enemyState == EnemyState.Death) yield break;    
-
-        DealDamage();
-
-        yield return new WaitForSeconds(attackRecovery);
-        attackReadyAt = Time.time + attackCooldown;
-        SetState(EnemyState.Chase);
-    }
-    private void DealDamage()
-    {
-
-        Collider2D hit = Physics2D.OverlapCircle(attackPoint.position, attackRadius, LayerMask.GetMask("Player"));
-        if (hit == null) 
-        {
-            return;
-        }
-
-        Rigidbody2D body = hit.attachedRigidbody;
-
-        if (body != null && body.TryGetComponent(out Health health)) 
-        {
-            bool damaged = health.TakeDamage(attackDamage);
-
-            if (damaged && !health.IsDead && body.TryGetComponent(out Knockback knockback)) 
-            {
-                knockback.Apply(transform.position, knockbackForce, knockbackUpForce, knockbackDuration);
-            }
-        }
-    }
-
+    
 
     // ---------------------------- DEATH SEQUENCE --------------------------------
 
@@ -266,8 +224,7 @@ public class Enemy_Controller : MonoBehaviour
             Gizmos.DrawWireCube(transform.position, new Vector3(detectionRange * 2f, detectionHeight, 0f));
             Gizmos.color = Color.red;
             Gizmos.DrawWireCube(transform.position, new Vector3(loseSightRange * 2f, detectionHeight, 0f));
-            Gizmos.color = Color.magenta;
-            Gizmos.DrawWireSphere(attackPoint.position, attackRadius);
+            
         }
 
     }

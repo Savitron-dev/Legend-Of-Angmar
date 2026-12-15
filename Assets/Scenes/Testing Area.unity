@@ -12773,6 +12773,7 @@ GameObject:
   - component: {fileID: 2016759138}
   - component: {fileID: 2016759135}
   - component: {fileID: 2016759134}
+  - component: {fileID: 2016759139}
   m_Layer: 6
   m_Name: Goblin
   m_TagString: Untagged
@@ -12974,10 +12975,10 @@ MonoBehaviour:
   rb: {fileID: 2016759129}
   enemyMoveState: {fileID: 2016759134}
   enemyDrop: {fileID: 2016759138}
+  enemyAttack: {fileID: 2016759139}
   enemyState: 1
   wallCheck: {fileID: 148373034}
   edgeCheck: {fileID: 1944522755}
-  attackPoint: {fileID: 1499265023}
   knockback: {fileID: 2016759137}
   health: {fileID: 2016759136}
   moveSpeed: 2
@@ -12987,15 +12988,6 @@ MonoBehaviour:
   loseSightRange: 9
   detectionHeight: 2
   chaseSpeed: 4
-  attackRange: 1.2
-  attackRadius: 0.25
-  attackDamage: 10
-  attackWindUp: 0.35
-  attackRecovery: 0.4
-  attackCooldown: 1
-  knockbackForce: 3
-  knockbackUpForce: 4
-  knockbackDuration: 0.25
   destroyDelay: 0.67
   debugLog: 1
 --- !u!114 &2016759136
@@ -13045,6 +13037,28 @@ MonoBehaviour:
   healthPackChance: 0.4
   goldPrefab: {fileID: 3925444157042630164, guid: 5c839916f741d8a4dab4c9fb5b15d812, type: 3}
   healthPackPrefab: {fileID: 5118556130587341681, guid: cc14906afb73445468018cbf60d48804, type: 3}
+--- !u!114 &2016759139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2016759128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43f5cde29c6c6e94da5ef4e45b12939d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy_MeleeAttack
+  attackRange: 1.2
+  cooldown: 1
+  attackRadius: 0.25
+  attackDamage: 10
+  attackWindUp: 0.35
+  attackRecovery: 0.25
+  knockbackForce: 6
+  knockbackUpForce: 4
+  knockbackDuration: 0.25
+  attackPoint: {fileID: 1499265023}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -11,7 +11,7 @@ public abstract class Enemy_Attack : MonoBehaviour
 
     public bool CanAttack(Transform target)
     {
-        if (IsAttacking || Time.time < nextAttackTime) return false;
+        if (target == null || IsAttacking || Time.time < nextAttackTime) return false;
         return Vector2.Distance(transform.position, target.position) <= attackRange;
     }
 

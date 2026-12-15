@@ -35,22 +35,21 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "Peek",
+                    "type": "Value",
+                    "id": "caf16fdf-228f-4be4-91ec-0df0734c1c1b",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
                 }
             ],
             "bindings": [
                 {
-                    "name": "",
-                    "id": "03793831-ecd6-49c1-9b86-6fc55b1344ef",
-                    "path": "",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "1D Axis",
+                    "name": "AD",
                     "id": "5e1b8427-43a7-4f3b-9a82-580ad945f9fb",
                     "path": "1DAxis",
                     "interactions": "",
@@ -83,7 +82,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "1D Axis",
+                    "name": "<>",
                     "id": "b1715a79-bfcc-487f-a057-e984ef21be87",
                     "path": "1DAxis",
                     "interactions": "",
@@ -178,6 +177,50 @@
                     "processors": "",
                     "groups": "",
                     "action": "Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "Keyboard",
+                    "id": "d9b86480-a0f4-4b51-ae78-aa171a8dae93",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Peek",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "negative",
+                    "id": "93a8d854-d862-4124-95ab-bfbc9b290aed",
+                    "path": "<Keyboard>/downArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Peek",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "positive",
+                    "id": "c5c8649d-c746-47d4-b17a-575ddef9765b",
+                    "path": "<Keyboard>/upArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Peek",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "6dd799aa-82b2-4c4a-a413-303729046d7f",
+                    "path": "<Gamepad>/dpad/y",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Peek",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

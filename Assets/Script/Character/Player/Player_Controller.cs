@@ -35,6 +35,7 @@ public class Player_Controller : MonoBehaviour
     // Player_Respawn Attributes;
     public bool IsGrounded => isGrounded;
     public bool ControlLocked { get; set; } // It is a switch that tells player controller to ignore the player's input for a short time.
+    public float MoveInput => moveInput;
 
 
     private void Update()

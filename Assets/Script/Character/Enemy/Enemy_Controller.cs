@@ -35,8 +35,8 @@ public class Enemy_Controller : MonoBehaviour
 
     private void Start()
     {
-        SetState(EnemyState.Patrol);
         enemyMoveState.SetMoveState(Enemy_MoveState.MoveState.Run);
+        SetState(EnemyState.Patrol);
     }
 
     private void FixedUpdate()

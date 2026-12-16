@@ -17,6 +17,7 @@ public class Player_Controller : MonoBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private Player_MoveState playerMoveState;
+    [SerializeField] private Player_Peek playerPeek;
     [SerializeField] private Knockback knockback;
 
 
@@ -43,31 +44,19 @@ public class Player_Controller : MonoBehaviour
         // Takes Movement Input
         bool blocked = ControlLocked || knockback.IsKnockedBack;
         moveInput = blocked ? 0f : moveAction.action.ReadValue<float>();
-        
+
         // Take Jump Input
         if (!blocked && !ControlLocked && jumpAction.action.WasPressedThisFrame())
-        {            
+        {
             jumpQueued = true;
         }
 
-
-        if (rb.linearVelocity.x == 0 && rb.linearVelocity.y == 0)
-        {
-            playerMoveState.SetMoveState(Player_MoveState.MoveState.Idle);
-        }
-        else if (rb.linearVelocity.x != 0 && rb.linearVelocity.y > -0.1f && rb.linearVelocity.y < 0.1f)
-        {
-            playerMoveState.SetMoveState(Player_MoveState.MoveState.Run);
-        }
-        else if (rb.linearVelocity.y < -0.1f)
-        {
-            playerMoveState.SetMoveState(Player_MoveState.MoveState.Fall);
-        }
+        UpdateMoveState();
 
         // Flip the Direction of the Player
         FlipDirectionX();
 
-
+        
     }
 
     private void FixedUpdate()
@@ -94,6 +83,34 @@ public class Player_Controller : MonoBehaviour
             HandleJump();
             jumpQueued = false;
         }        
+    }
+
+    private void UpdateMoveState()
+    {
+        // Peek Animation
+        
+
+        // Player Movement Animaition
+        if (moveInput != 0)
+        {
+            playerMoveState.SetMoveState(Player_MoveState.MoveState.Run);
+        }
+        else if (playerPeek.PeekDirection > 0)
+        {
+            playerMoveState.SetMoveState(Player_MoveState.MoveState.Look_Up);
+        }
+        else if (playerPeek.PeekDirection < 0)
+        {
+            playerMoveState.SetMoveState(Player_MoveState.MoveState.Look_Down);
+        }
+        else if (rb.linearVelocity.y < -0.1f)
+        {
+            playerMoveState.SetMoveState(Player_MoveState.MoveState.Fall);
+        }
+        else
+        {
+            playerMoveState.SetMoveState(Player_MoveState.MoveState.Idle);
+        }
     }
 
     private void PlayerMovement()

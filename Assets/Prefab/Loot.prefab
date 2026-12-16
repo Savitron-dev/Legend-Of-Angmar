@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7229884483779951973}
   - component: {fileID: 3883777229981534214}
   - component: {fileID: 791935770058319244}
-  m_Layer: 0
+  m_Layer: 4
   m_Name: Loot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -117,7 +117,7 @@ Rigidbody2D:
     m_Bits: 264
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 16
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0

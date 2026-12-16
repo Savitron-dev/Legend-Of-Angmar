@@ -14,6 +14,7 @@ public class Enemy_Controller : MonoBehaviour
     [SerializeField] private EnemyState enemyState = EnemyState.Patrol;
     [SerializeField] private Transform wallCheck;
     [SerializeField] private Transform edgeCheck;
+    [SerializeField] private Transform detectionPoint;
     [SerializeField] private Knockback knockback;
     [SerializeField] private Health health;          
     private Transform player;
@@ -103,10 +104,11 @@ public class Enemy_Controller : MonoBehaviour
     // Patrol
     private void Patrol()
     {
+        bool hazardAhead = Physics2D.OverlapCircle(edgeCheck.position, checkRadius, LayerMask.GetMask("Hazard")) != null;
         bool groundAhead = Physics2D.OverlapCircle(edgeCheck.position, checkRadius, LayerMask.GetMask("Ground")) != null;
         bool wallAhead = Physics2D.OverlapCircle(wallCheck.position, checkRadius, LayerMask.GetMask("Ground")) != null;
 
-        if (!groundAhead || wallAhead)
+        if (!groundAhead || wallAhead || hazardAhead)
         {
             FlipDirectionX();
         }
@@ -145,10 +147,11 @@ public class Enemy_Controller : MonoBehaviour
             SetState(EnemyState.Attack);
         }
 
+        bool hazardAhead = Physics2D.OverlapCircle(edgeCheck.position, checkRadius, LayerMask.GetMask("Hazard")) != null;
         bool groundAhead = Physics2D.OverlapCircle(edgeCheck.position, checkRadius, LayerMask.GetMask("Ground")) != null;
         bool wallAhead = Physics2D.OverlapCircle(wallCheck.position, checkRadius, LayerMask.GetMask("Ground")) != null;
 
-        float speed = (!wallAhead && groundAhead) ? facing * chaseSpeed : 0f;
+        float speed = (!wallAhead && groundAhead && !hazardAhead) ? facing * chaseSpeed : 0f;
         rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
 
     }
@@ -182,13 +185,13 @@ public class Enemy_Controller : MonoBehaviour
     private Transform DetectPlayer(float range)
     {
         Vector2 size = new Vector2(range * 2f, detectionHeight);
-        Collider2D hit = Physics2D.OverlapBox(transform.position, size, 0f, LayerMask.GetMask("Player"));
+        Collider2D hit = Physics2D.OverlapBox(detectionPoint.position, size, 0f, LayerMask.GetMask("Player"));
         return hit != null ? hit.transform : null;
     }
 
     private bool HasOnLineOfSight(Transform t)
     {
-        return !Physics2D.Linecast(transform.position, t.position, LayerMask.GetMask("Ground"));
+        return !Physics2D.Linecast(detectionPoint.position, t.position, LayerMask.GetMask("Ground"));
     }
 
 
@@ -221,9 +224,9 @@ public class Enemy_Controller : MonoBehaviour
             Gizmos.color = Color.darkOrange;
             Gizmos.DrawWireSphere(wallCheck.position, checkRadius);
             Gizmos.color = Color.purple;
-            Gizmos.DrawWireCube(transform.position, new Vector3(detectionRange * 2f, detectionHeight, 0f));
+            Gizmos.DrawWireCube(detectionPoint.position, new Vector3(detectionRange * 2f, detectionHeight, 0f));
             Gizmos.color = Color.red;
-            Gizmos.DrawWireCube(transform.position, new Vector3(loseSightRange * 2f, detectionHeight, 0f));
+            Gizmos.DrawWireCube(detectionPoint.position, new Vector3(loseSightRange * 2f, detectionHeight, 0f));
             
         }
 

@@ -20,7 +20,7 @@ public class Enemy_Drop : MonoBehaviour
             Spawn(goldPrefab);
         }
 
-        if (Random.value >= healthPackChance) 
+        if (Random.value <= healthPackChance)
         {
             Spawn(healthPackPrefab);
         }

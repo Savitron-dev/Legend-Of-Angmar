@@ -85,12 +85,19 @@ public class Player_Controller : MonoBehaviour
         }        
     }
 
-    private void UpdateMoveState()
-    {
-        // Peek Animation
         
+    private void UpdateMoveState()     // Player Movement Animaition
+    {
+        bool onGrounded = isGrounded && rb.linearVelocity.y <= 0.1f;
 
-        // Player Movement Animaition
+        if (!onGrounded) 
+        {
+            if (rb.linearVelocity.y < -0.1f)
+            {
+                playerMoveState.SetMoveState(Player_MoveState.MoveState.Fall);
+            }
+            return;
+        }
         if (moveInput != 0)
         {
             playerMoveState.SetMoveState(Player_MoveState.MoveState.Run);
@@ -102,10 +109,6 @@ public class Player_Controller : MonoBehaviour
         else if (playerPeek.PeekDirection < 0)
         {
             playerMoveState.SetMoveState(Player_MoveState.MoveState.Look_Down);
-        }
-        else if (rb.linearVelocity.y < -0.1f)
-        {
-            playerMoveState.SetMoveState(Player_MoveState.MoveState.Fall);
         }
         else
         {

@@ -103,7 +103,7 @@ ScriptedImporter:
     addShadowCasters: 0
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
-  platformSettingsDirtyTick: 639330753944580027
+  platformSettingsDirtyTick: 639330765040778789
   singleSpriteImportData:
   - name: 
     originalName: 
@@ -136,10 +136,10 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 3266
+      y: 3260
       width: 1920
       height: 654
-    spriteID: 8c2a45f066160694da3afa473b5ba564
+    spriteID: 854b37c02eebf904cab09fc6bc321f00
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -147,7 +147,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 3266}
+    uvTransform: {x: 4, y: 3260}
   - name: Mountain
     originalName: 
     pivot: {x: 0.49947917, y: -0.64553994}
@@ -160,7 +160,7 @@ ScriptedImporter:
       y: 4
       width: 1920
       height: 426
-    spriteID: d3eb3b6c489ff6d4ab4c6da7a9628bc4
+    spriteID: 00967627f34ad4a479df955478d8edbc
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -171,7 +171,7 @@ ScriptedImporter:
     uvTransform: {x: 1932, y: 4}
   - name: Grassland
     originalName: 
-    pivot: {x: 0.5, y: 0.0046296297}
+    pivot: {x: 0.5, y: 0}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -180,8 +180,8 @@ ScriptedImporter:
       x: 4
       y: 1096
       width: 1920
-      height: 1080
-    spriteID: 4cd27541100d83341a5fe6a66703b041
+      height: 1074
+    spriteID: 532f242bc68621d4eaed7e1fa8c96403
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -202,7 +202,7 @@ ScriptedImporter:
       y: 4
       width: 1920
       height: 1084
-    spriteID: 95682963d0ef0a34296575c5a3e2243f
+    spriteID: 1c0baf469fa6615469f233d7d5d0079d
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -220,10 +220,10 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 2184
+      y: 2178
       width: 1890
       height: 1074
-    spriteID: f517e5f9d15707d42b640fb0d4f5a6e7
+    spriteID: 97831c49bd8bd334ebd69a224395a16a
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -231,28 +231,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 2184}
-  - name: Logo
-    originalName: 
-    pivot: {x: 0.49388522, y: -1.0950414}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 1932
-      y: 438
-      width: 1063
-      height: 484
-    spriteID: 1f98fe84efe83974a98a8cfb85fc44e3
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 1932, y: 438}
+    uvTransform: {x: 4, y: 2178}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
@@ -276,7 +255,7 @@ ScriptedImporter:
         y: 475
         width: 1920
         height: 654
-      spriteId: 8c2a45f066160694da3afa473b5ba564
+      spriteId: 854b37c02eebf904cab09fc6bc321f00
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -301,7 +280,7 @@ ScriptedImporter:
         y: 275
         width: 1920
         height: 426
-      spriteId: d3eb3b6c489ff6d4ab4c6da7a9628bc4
+      spriteId: 00967627f34ad4a479df955478d8edbc
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -323,10 +302,10 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 0
-        y: -5
+        y: 0
         width: 1920
-        height: 1080
-      spriteId: 4cd27541100d83341a5fe6a66703b041
+        height: 1074
+      spriteId: 532f242bc68621d4eaed7e1fa8c96403
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -351,7 +330,7 @@ ScriptedImporter:
         y: 0
         width: 1920
         height: 1084
-      spriteId: 95682963d0ef0a34296575c5a3e2243f
+      spriteId: 1c0baf469fa6615469f233d7d5d0079d
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -376,32 +355,7 @@ ScriptedImporter:
         y: -17
         width: 1890
         height: 1074
-      spriteId: f517e5f9d15707d42b640fb0d4f5a6e7
-    linkedCells: []
-    tileCells: []
-    tileSetIndex: 0
-    parentIndex: -1
-  - layerIndex: 5
-    uuid:
-      value0: 2933275975
-      value1: 0
-      value2: 0
-      value3: 0
-    guid: 0
-    name: Logo
-    layerFlags: 3
-    layerType: 0
-    blendMode: 0
-    cells:
-    - name: Logo
-      frameIndex: 0
-      additiveSortOrder: 0
-      cellRect:
-        x: 435
-        y: 530
-        width: 1063
-        height: 484
-      spriteId: 1f98fe84efe83974a98a8cfb85fc44e3
+      spriteId: 97831c49bd8bd334ebd69a224395a16a
     linkedCells: []
     tileCells: []
     tileSetIndex: 0

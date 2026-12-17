@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 9edc0e0fa86d55a499dc4732c45b162d
+guid: 58923b28fb4c3a64bb4c0364151f29bc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7074340989294158180
-    second: Legend_Of_Angmar_0
-  - first:
-      213: 2903373966182694876
-    second: Legend_Of_Angmar_1
+      213: 1404028623067837608
+    second: Logo_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -144,13 +141,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Legend_Of_Angmar_0
+      name: Logo_0
       rect:
         serializedVersion: 2
-        x: 66
-        y: 306
-        width: 665
-        height: 488
+        x: 0
+        y: 0
+        width: 1080
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,30 +156,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c9ed2290a54e2dd90800000000000000
-      internalID: -7074340989294158180
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Legend_Of_Angmar_1
-      rect:
-        serializedVersion: 2
-        x: 640
-        y: 292
-        width: 525
-        height: 173
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cdfbf605d3bda4820800000000000000
-      internalID: 2903373966182694876
+      spriteID: 8a47074089c1c7310800000000000000
+      internalID: 1404028623067837608
       vertices: []
       indices: 
       edges: []
@@ -201,8 +176,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Legend_Of_Angmar_0: -7074340989294158180
-      Legend_Of_Angmar_1: 2903373966182694876
+      Logo_0: 1404028623067837608
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

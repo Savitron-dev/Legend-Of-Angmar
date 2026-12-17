@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 885c5611dc495344493ed9d726682c93
+guid: 812342e77585d7f4b8b51b4978981fae
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7076961772891150198
-    second: Legend_Of_Angmar_Background_2_0
+      213: 8459586354555666299
+    second: Logo_BG_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -141,13 +141,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Legend_Of_Angmar_Background_2_0
+      name: Logo_BG_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1100
-        height: 1110
+        width: 1080
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,8 +156,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a88edcd43c499cd90800000000000000
-      internalID: -7076961772891150198
+      spriteID: b7f380af7fc766570800000000000000
+      internalID: 8459586354555666299
       vertices: []
       indices: 
       edges: []
@@ -166,7 +166,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -176,7 +176,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Legend_Of_Angmar_Background_2_0: -7076961772891150198
+      Logo_BG_0: 8459586354555666299
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

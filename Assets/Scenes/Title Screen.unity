@@ -2834,7 +2834,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2253911629886400664, guid: 978d58e69f99e9546baef4f1c7557371, type: 3}
       propertyPath: m_Name
-      value: Title_Screen
+      value: Title_Screen_Day
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 978d58e69f99e9546baef4f1c7557371, type: 3}
       propertyPath: m_LocalPosition.x

@@ -142,7 +142,7 @@ public class Enemy_Controller : MonoBehaviour
         }
 
         bool sameHeight = Mathf.Abs(player.position.y - transform.position.y) < 1f;
-        if (enemyAttack.CanAttack(player)) 
+        if (sameHeight && HasOnLineOfSight(player) && enemyAttack.CanAttack(player)) 
         {
             SetState(EnemyState.Attack);
         }

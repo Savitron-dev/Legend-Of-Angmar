@@ -191,7 +191,7 @@ public class Enemy_Controller : MonoBehaviour
 
     private bool HasOnLineOfSight(Transform t)
     {
-        return !Physics2D.Linecast(detectionPoint.position, t.position, LayerMask.GetMask("Ground"));
+        return !Physics2D.Linecast(transform.position, t.position, LayerMask.GetMask("Ground"));
     }
 
 

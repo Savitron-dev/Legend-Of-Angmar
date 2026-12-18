@@ -46,14 +46,17 @@ public class Projectile : MonoBehaviour
         {
             return;
         }
-        
-        hasHit = true;
-        bool damaged = health.TakeDamage(damage);
-
-        if (damaged && !health.IsDead && body.TryGetComponent(out Knockback knockback)) 
+        else 
         {
-            knockback.Apply(transform.position, knockbackForce, knockbackUpForce, knockbackDuration);
+            hasHit = true;
+            bool damaged = health.TakeDamage(damage);
+
+            if (damaged && !health.IsDead && body.TryGetComponent(out Knockback knockback)) 
+            {
+                knockback.Apply(transform.position, knockbackForce, knockbackUpForce, knockbackDuration);
+            }
         }
+        
 
         Destroy(gameObject);        
     }

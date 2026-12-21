@@ -106,9 +106,10 @@ public class Enemy_Controller : MonoBehaviour
     {
         bool hazardAhead = Physics2D.OverlapCircle(edgeCheck.position, checkRadius, LayerMask.GetMask("Hazard")) != null;
         bool groundAhead = Physics2D.OverlapCircle(edgeCheck.position, checkRadius, LayerMask.GetMask("Ground")) != null;
+        bool checkAhead = Physics2D.OverlapCircle(wallCheck.position, checkRadius, LayerMask.GetMask("Check")) != null;
         bool wallAhead = Physics2D.OverlapCircle(wallCheck.position, checkRadius, LayerMask.GetMask("Ground")) != null;
 
-        if (!groundAhead || wallAhead || hazardAhead)
+        if (!groundAhead || wallAhead || hazardAhead || checkAhead)
         {
             FlipDirectionX();
         }
@@ -148,6 +149,7 @@ public class Enemy_Controller : MonoBehaviour
         }
 
         bool hazardAhead = Physics2D.OverlapCircle(edgeCheck.position, checkRadius, LayerMask.GetMask("Hazard")) != null;
+        bool checkAhead = Physics2D.OverlapCircle(edgeCheck.position, checkRadius, LayerMask.GetMask("Check")) != null;
         bool groundAhead = Physics2D.OverlapCircle(edgeCheck.position, checkRadius, LayerMask.GetMask("Ground")) != null;
         bool wallAhead = Physics2D.OverlapCircle(wallCheck.position, checkRadius, LayerMask.GetMask("Ground")) != null;
 

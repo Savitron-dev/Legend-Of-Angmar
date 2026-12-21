@@ -6,6 +6,7 @@ public class Player_Interact : MonoBehaviour
     [Header("Player Components")]
     [SerializeField] private InputActionReference interactAction;
     [SerializeField] private Player_Controller playerController;
+    [SerializeField] private Interact_Prompt interactPrompt;
 
     [Header("Player Attributes")]
     [SerializeField] private float interactRadius = 1f;
@@ -14,27 +15,39 @@ public class Player_Interact : MonoBehaviour
 
     private void Update()
     {
-        interact = FindInteractable();
+        interact = null;
 
-        if (playerController.ControlLocked || interact == null) 
+        Interact_Prompt foundPrompt = null;
+
+        if (!playerController.ControlLocked) 
         {
-            return;
+            Collider2D hit = Physics2D.OverlapCircle(transform.position, interactRadius, LayerMask.GetMask("Interactable"));
+            if (hit != null && hit.TryGetComponent(out IInteractable target) && target.CanInteract) 
+            {
+                interact = target;
+                foundPrompt = hit.GetComponentInChildren<Interact_Prompt>();
+            }            
         }
 
-        if (interactAction.action.WasPressedThisFrame()) 
+        if (foundPrompt != interactPrompt) 
+        {
+            if (interactPrompt)
+            {
+                interactPrompt.Show(false);
+            }
+
+            if (foundPrompt) 
+            {
+                foundPrompt.Show(true);
+            }
+
+            interactPrompt = foundPrompt;
+        }
+
+        if (interact != null && interactAction.action.WasPressedThisFrame()) 
         {
             interact.Interact(gameObject);
         }
-    }
-
-    private IInteractable FindInteractable() 
-    {
-        Collider2D hit = Physics2D.OverlapCircle(transform.position, interactRadius, LayerMask.GetMask("Interactable"));
-        if (hit != null && hit.TryGetComponent(out IInteractable target) && target.CanInteract) 
-        {
-            return target;
-        }
-        return null;
     }
 
     private void OnEnable()
@@ -44,7 +57,12 @@ public class Player_Interact : MonoBehaviour
 
     private void OnDisable()
     {
-        interactAction.action.Disable();        
+        interactAction.action.Disable();
+        if (interactPrompt)
+        {
+            interactPrompt.Show(false);
+        }
+        interactPrompt = null;
     }
 
 }

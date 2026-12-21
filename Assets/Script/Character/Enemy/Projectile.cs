@@ -33,7 +33,7 @@ public class Projectile : MonoBehaviour
             return;
         }
 
-        if (collision.gameObject.layer == LayerMask.GetMask("Ground")) 
+        if ((1 << collision.gameObject.layer & LayerMask.GetMask("Ground")) != 0) 
         {
             hasHit = true;
             Destroy(gameObject);

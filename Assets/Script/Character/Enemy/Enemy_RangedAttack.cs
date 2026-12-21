@@ -22,6 +22,7 @@ public class Enemy_RangedAttack : Enemy_Attack
 
     protected override void PerformAttack(Transform target)
     {
+        direction = Mathf.Sign(target.position.x - attackPoint.position.x);
         StartCoroutine(AttackRoutine(target));
     }
 
@@ -38,7 +39,6 @@ public class Enemy_RangedAttack : Enemy_Attack
 
     private void Fire(Transform target)
     {
-        direction = Mathf.Sign(target.position.x - attackPoint.position.x);
         Projectile shot = Instantiate(arrowPrefab, attackPoint.position, Quaternion.identity);
         shot.Launch(direction, attackDamage, arrowSpeed, knockbackForce, knockbackUpForce, knockbackDuration);
     }

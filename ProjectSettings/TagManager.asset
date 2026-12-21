@@ -13,12 +13,12 @@ TagManager:
   - UI
   - Enemy
   - Check
-  - 
-  - 
+  - Projectile
+  - Interactable
   - 
   - Hazard
-  - 
-  - 
+  - Loot
+  - HealthPack
   - 
   - Ground
   - 

@@ -15,7 +15,7 @@ TagManager:
   - Check
   - Projectile
   - Interactable
-  - 
+  - Trigger
   - Hazard
   - Loot
   - HealthPack

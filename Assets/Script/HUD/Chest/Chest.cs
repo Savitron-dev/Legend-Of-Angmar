@@ -10,6 +10,7 @@ public class Chest : MonoBehaviour, IInteractable
 
     [Header("Chest Attributes")]
     [SerializeField] private float dropDelay = 0.3f;
+    
 
     private bool isOpened;
 

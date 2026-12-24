@@ -416,6 +416,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a86af1aefd36cc541921d1256403c70e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Drop
+  maxX: 2.5
+  minX: -2.5
+  maxY: 6
+  minY: 4
   minCoins: 0
   maxCoins: 3
   healthPackChance: 0.5
@@ -722,6 +726,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a86af1aefd36cc541921d1256403c70e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Drop
+  maxX: 2.5
+  minX: -2.5
+  maxY: 6
+  minY: 4
   minCoins: 0
   maxCoins: 3
   healthPackChance: 0.5
@@ -4614,6 +4622,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a86af1aefd36cc541921d1256403c70e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Drop
+  maxX: 2.5
+  minX: -2.5
+  maxY: 6
+  minY: 4
   minCoins: 0
   maxCoins: 3
   healthPackChance: 0.5
@@ -7086,6 +7098,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a86af1aefd36cc541921d1256403c70e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Drop
+  maxX: 2.5
+  minX: -2.5
+  maxY: 6
+  minY: 4
   minCoins: 3
   maxCoins: 6
   healthPackChance: 1
@@ -8668,6 +8684,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a86af1aefd36cc541921d1256403c70e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Drop
+  maxX: 2.5
+  minX: -2.5
+  maxY: 6
+  minY: 4
   minCoins: 0
   maxCoins: 3
   healthPackChance: 0.5
@@ -21448,6 +21468,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a86af1aefd36cc541921d1256403c70e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Drop
+  maxX: 2.5
+  minX: -2.5
+  maxY: 6
+  minY: 4
   minCoins: 0
   maxCoins: 3
   healthPackChance: 0.5
@@ -23824,6 +23848,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a86af1aefd36cc541921d1256403c70e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Drop
+  maxX: 2.5
+  minX: -2.5
+  maxY: 6
+  minY: 4
   minCoins: 0
   maxCoins: 3
   healthPackChance: 0.5
@@ -24262,6 +24290,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a86af1aefd36cc541921d1256403c70e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Drop
+  maxX: 2.5
+  minX: -2.5
+  maxY: 6
+  minY: 4
   minCoins: 0
   maxCoins: 3
   healthPackChance: 0.5

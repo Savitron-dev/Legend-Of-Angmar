@@ -6,9 +6,22 @@ public class Pickup : MonoBehaviour
     [SerializeField] private int goldAmount;
     [SerializeField] private int healAmount;
     [SerializeField] private float lifeTime = 30f;
+    [SerializeField] private float pickupDelay = 0.4f;
+    private float collectableAt;
+
+
+    private void Start()
+    {
+        collectableAt = Time.time + pickupDelay;
+    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (Time.time < collectableAt) 
+        {
+            return;
+        }
+
         Rigidbody2D body = collision.rigidbody;
         if (body == null)
         {

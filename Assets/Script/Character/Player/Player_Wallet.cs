@@ -4,7 +4,7 @@ using UnityEngine;
 public class Player_Wallet : MonoBehaviour
 {
     public event Action<int> OnGoldChanged;
-    public int Gold { get; private set;}
+    public int Gold => Game_Session.Gold;
 
     public void AddGold(int amount)
     {
@@ -12,7 +12,7 @@ public class Player_Wallet : MonoBehaviour
         {
             return;
         }
-        Gold += amount;
+        Game_Session.Gold += amount;
         OnGoldChanged?.Invoke(Gold);
     }
 

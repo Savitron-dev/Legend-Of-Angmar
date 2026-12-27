@@ -18,6 +18,7 @@ public class Health : MonoBehaviour
 
     public bool IsInvincible => Time.time < invincibleUntil;
     public bool IsDead => isDead;
+    public bool Invulnerable { get; set; }
 
 
     public int CurrentHealth => currentHealth;
@@ -34,7 +35,7 @@ public class Health : MonoBehaviour
 
     public bool TakeDamage(int amount) 
     {
-        if (isDead || IsInvincible || amount <= 0)
+        if (Invulnerable || isDead || IsInvincible || amount <= 0)
         {
             return false;
         }

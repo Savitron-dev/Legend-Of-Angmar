@@ -9,7 +9,7 @@ public class Level_End : MonoBehaviour
     [SerializeField] private float delayAfterClose = 0.5f;
 
     [Header("Components")]
-    [SerializeField] private Level_Manager_Panel levelManagerPanel;
+    [SerializeField] private Level_End_Panel levelEndPanel;
     [SerializeField] private Animator animator;
     [SerializeField] private GameObject closedSprite;
 
@@ -56,7 +56,7 @@ public class Level_End : MonoBehaviour
 
         yield return new WaitForSeconds(clipLength + delayAfterClose);
 
-        levelManagerPanel.Show(nextSceneName, playerController);
+        levelEndPanel.Show(nextSceneName, playerController);
     }
 
 }

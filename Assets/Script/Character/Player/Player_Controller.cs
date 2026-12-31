@@ -69,7 +69,7 @@ public class Player_Controller : MonoBehaviour
         PlayerMovement();
 
         // For Player Jump
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, LayerMask.GetMask("Ground")) != null;
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, LayerMask.GetMask("Ground", "Platform", "Enemy")) != null;
 
         if (isGrounded && !wasGrounded)
         {
